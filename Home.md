@@ -1,1 +1,43 @@
-Welcome to the player-activity-view wiki!
+# Player Activity View
+
+See what other players are doing at a glance — typing, idling, browsing menus, crafting — rendered live on their in-game model.
+
+Player Activity View answers the two questions every multiplayer session has: *is that person still there?* and *what are they up to?* A player who is typing gets animated particles above their head. A player who has been still for five minutes is marked idle, in the world and in the tab list. A player who opens a chest shows what chest, held in front of them as a small tilted panel that anyone nearby can see.
+
+Source: <https://github.com/codex-skd/player-activity-view>
+Issues: <https://github.com/codex-skd/player-activity-view/issues>
+
+## Versions
+
+| Minecraft | Loader | Version | Status |
+| --- | --- | --- | --- |
+| 1.21.1 | NeoForge 21.1.249 | 0.0.0-beta.4 | Beta |
+| 26.2 | NeoForge 26.2.0.57 | 1.1.0 | Released |
+| 26.1.2 | NeoForge 26.1.2.78 | 1.0.2 | Released |
+| 26.2 | Fabric 0.19.3 | 1.0.1 | Released |
+
+All builds require **Java 21**. The 26.x lines are stable; **1.21.1 is the current development line** and is in beta.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Dependency on other mods | **none** |
+| Network traffic | yes — this mod broadcasts what players are doing |
+| Server-side install | optional but recommended |
+| Items, blocks, recipes | **none** |
+
+## Read this first
+
+This mod's whole purpose is to show other players what someone is doing, including **a live preview of the menu they have open**. That is genuinely useful and it is also the reason the config exists.
+
+**If you are installing this on a server where players may not expect it, read [Privacy](Privacy) before you do.** Every feature can be disabled, per client and per server.
+
+## Where to start
+
+- [Getting Started](Getting-Started) — install, and who needs it.
+- [Features](Features) — what it shows, and the 20 interface states it recognises.
+- [Privacy](Privacy) — what leaves your client, and how to stop it.
+- [Configuration](Configuration) — the three config files and their defaults.
+- [Compatibility](Compatibility) — including shader interactions and the one-sided install question.
+- [Credits and License](Credits-and-License).

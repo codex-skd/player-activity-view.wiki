@@ -1,0 +1,1 @@
+Player Activity View is by Stalking Dragons, released under All Rights Reserved. Originally inspired by WATUT (What Are They Up To) by Corosus; this is an independent ground-up rewrite and is not affiliated with or endorsed by Corosus.
