@@ -16,6 +16,8 @@ Issues: <https://github.com/codex-skd/player-activity-view/issues>
 | 26.1.2 | Fabric 0.19.5 + Fabric API | 0.0.0-beta.5 | Beta |
 | 26.2 | NeoForge 26.2.0.57 | 1.1.3 | Released |
 | 26.2 | Fabric 0.19.3 + Fabric API | 1.0.5 | Released |
+| 26.3 | NeoForge 26.3.0.26-beta | 0.0.0-beta.1 | Beta |
+| 26.3 | Fabric 0.19.5 + Fabric API | 0.0.0-beta.1 | Beta |
 
 The 1.21.1 build requires **Java 21**; the 26.x builds require **Java 25**.
 
