@@ -1,31 +1,33 @@
 # Compatibility
 
-> Applies to Player Activity View 0.0.0-beta.4 for Minecraft 1.21.1 (NeoForge), and to the stable 26.x lines.
+> Applies to Player Activity View 1.0.4 (NeoForge 1.21.1), 1.0.5 (NeoForge 26.1.2), 0.0.0-beta.5 (Fabric 26.1.2), 1.1.3 (NeoForge 26.2) and 1.0.5 (Fabric 26.2).
 
 ## Loaders
 
 | Loader | Minecraft | Supported |
 | --- | --- | --- |
-| NeoForge | 1.21.1 | Yes — 21.1.249+ |
+| NeoForge | 1.21.1 | Yes — 21.1.259+ |
 | NeoForge | 26.1.2 | Yes — 26.1.2.78+ |
 | NeoForge | 26.2 | Yes — 26.2.0.57+ |
+| Fabric | 26.1.2 | Yes — 0.19.5+ (beta) |
 | Fabric | 26.2 | Yes — 0.19.3+ |
-| Fabric | 1.21.1, 26.1.2 | **No** |
+| Fabric | 1.21.1 | **No** |
+| Forge | any | **No** |
 
-Java 21 is required for all builds.
+The 1.21.1 build requires Java 21; the 26.x builds require Java 25.
 
 ## Dependencies
 
-**None.** No required mods, no libraries, no CoroUtil — the dependency on WATUT's original helper
-mod was removed in the rewrite.
+**None** on NeoForge. The Fabric builds require **Fabric API**. No other mods, no libraries, no
+CoroUtil — the dependency on WATUT's original helper mod was removed in the rewrite.
 
 ## Version status
 
-The 26.x lines are stable releases. **1.21.1 is the development line and is in beta**, currently
-`0.0.0-beta.4`.
+NeoForge 1.21.1 (`1.0.4`), NeoForge 26.1.2 (`1.0.5`), NeoForge 26.2 (`1.1.3`) and Fabric 26.2
+(`1.0.5`) are stable releases. Fabric 26.1.2 is in beta (`0.0.0-beta.5`).
 
-The Fabric 26.2 build trails its NeoForge counterpart: `1.0.1` against `1.1.0`. The Fabric build is
-usable but is not feature-identical to the current NeoForge build.
+The Fabric builds have no in-game configuration screen; they are configured through their config
+files (see [Configuration](Configuration)).
 
 ## Shaders
 
@@ -43,11 +45,13 @@ Consequences:
 
 ## Resource packs and languages
 
-The mod has an `en_us` translation file with 34 keys, covering the config screen labels and item
-group. Those keys can be translated by any resource pack.
+The mod ships 34 translation keys, covering the config screen labels and item group, in 12
+languages: English, Spanish (Spain and Mexico), Portuguese (Brazil), French, German, Italian,
+Russian, Polish, Japanese, Korean, Simplified Chinese and Traditional Chinese. Any resource pack can
+override them or add another locale in the usual way.
 
-There is no bundled translation for other languages — an `es_es` or other locale would come from a
-resource pack, in the usual way.
+On NeoForge the labels are shown in the in-game configuration screen. The Fabric builds include the
+same files but have no configuration screen, so the translations are not visible there yet.
 
 ## Performance
 

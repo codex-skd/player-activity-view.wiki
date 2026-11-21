@@ -1,18 +1,18 @@
 # Getting Started
 
-> Applies to Player Activity View 0.0.0-beta.4 for Minecraft 1.21.1 (NeoForge), and to the stable 26.x lines.
+> Applies to Player Activity View 1.0.4 (NeoForge 1.21.1), 1.0.5 (NeoForge 26.1.2), 0.0.0-beta.5 (Fabric 26.1.2), 1.1.3 (NeoForge 26.2) and 1.0.5 (Fabric 26.2).
 
 ## Requirements
 
 | | |
 | --- | --- |
 | Minecraft | 1.21.1, 26.1.2 or 26.2 |
-| Loader | NeoForge, or Fabric on 26.2 |
-| Java | 21 |
-| **Required mods** | **none** |
+| Loader | NeoForge, or Fabric on 26.1.2 and 26.2 |
+| Java | 21 for 1.21.1, 25 for 26.x |
+| **Required mods** | **none** on NeoForge; **Fabric API** on Fabric |
 
-Player Activity View has **no dependency on any other mod**. It works on a bare NeoForge or Fabric
-installation.
+On NeoForge, Player Activity View has **no dependency on any other mod**. On Fabric it only needs
+Fabric API.
 
 ## Install it
 

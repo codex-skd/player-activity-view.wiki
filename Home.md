@@ -11,13 +11,15 @@ Issues: <https://github.com/codex-skd/player-activity-view/issues>
 
 | Minecraft | Loader | Version | Status |
 | --- | --- | --- | --- |
-| 1.21.1 | NeoForge 21.1.259 | 1.0.1 | Released |
-| 26.2 | NeoForge 26.2.0.57 | 1.1.0 | Released |
-| 26.1.2 | NeoForge 26.1.2.78 | 1.0.2 | Released |
-| 26.2 | Fabric 0.19.3 | 1.0.1 | Released |
-| 26.1.2 | Fabric 0.19.3 | 0.0.0-beta.1 | Beta |
+| 1.21.1 | NeoForge 21.1.259 | 1.0.4 | Released |
+| 26.1.2 | NeoForge 26.1.2.78 | 1.0.5 | Released |
+| 26.1.2 | Fabric 0.19.5 + Fabric API | 0.0.0-beta.5 | Beta |
+| 26.2 | NeoForge 26.2.0.57 | 1.1.3 | Released |
+| 26.2 | Fabric 0.19.3 + Fabric API | 1.0.5 | Released |
 
-All builds require **Java 21**.
+The 1.21.1 build requires **Java 21**; the 26.x builds require **Java 25**.
+
+Available in 12 languages: English, Spanish (Spain and Mexico), Portuguese (Brazil), French, German, Italian, Russian, Polish, Japanese, Korean, Simplified Chinese and Traditional Chinese.
 
 ## At a glance
 
