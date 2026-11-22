@@ -1,13 +1,13 @@
 # Getting Started
 
-> Applies to Player Activity View 1.0.4 (NeoForge 1.21.1), 1.0.5 (NeoForge 26.1.2), 0.0.0-beta.5 (Fabric 26.1.2), 1.1.3 (NeoForge 26.2), 1.0.5 (Fabric 26.2) 0.0.0-beta.1 (NeoForge and Fabric 26.3) and 0.0.0-beta.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3).
+> Applies to Player Activity View 1.0.4 (NeoForge 1.21.1), 1.0.5 (NeoForge 26.1.2), 0.0.0-beta.5 (Fabric 26.1.2), 1.1.3 (NeoForge 26.2), 1.0.5 (Fabric 26.2) 0.0.0-beta.1 (NeoForge and Fabric 26.3) 0.0.0-beta.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3) and 0.0.0-beta.1 (Fabric 1.21.1).
 
 ## Requirements
 
 | | |
 | --- | --- |
 | Minecraft | 1.21.1, 26.1.2, 26.2 or 26.3 |
-| Loader | NeoForge or Forge, or Fabric on 26.1.2, 26.2 and 26.3 |
+| Loader | NeoForge, Forge or Fabric |
 | Java | 21 for 1.21.1, 25 for 26.x |
 | **Required mods** | **none** on NeoForge and Forge; **Fabric API** on Fabric |
 
