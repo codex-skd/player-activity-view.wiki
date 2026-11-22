@@ -1,8 +1,8 @@
 # Configuration
 
-> Applies to Player Activity View 1.0.4 (NeoForge 1.21.1), 1.0.5 (NeoForge 26.1.2), 0.0.0-beta.5 (Fabric 26.1.2), 1.1.3 (NeoForge 26.2), 1.0.5 (Fabric 26.2) and 0.0.0-beta.1 (NeoForge and Fabric 26.3).
+> Applies to Player Activity View 1.0.4 (NeoForge 1.21.1), 1.0.5 (NeoForge 26.1.2), 0.0.0-beta.5 (Fabric 26.1.2), 1.1.3 (NeoForge 26.2), 1.0.5 (Fabric 26.2) 0.0.0-beta.1 (NeoForge and Fabric 26.3) and 0.0.0-beta.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3).
 
-Three config files are generated on first launch, one per NeoForge config type. All three are
+Three config files are generated on first launch, one per NeoForge/Forge config type. All three are
 plain TOML and all are commented.
 
 ```
@@ -12,7 +12,8 @@ plain TOML and all are commented.
 ```
 
 There is also an in-game config screen on NeoForge (all three lines, including 1.21.1 since
-`1.0.4`), reachable from the mod list, for the common and client files.
+`1.0.4`), reachable from the mod list, for the common and client files. The Forge builds use the same three TOML files but have no
+in-game config screen.
 
 On Fabric the same three configs are stored as JSON files (`player_activity_view-common.json`,
 `player_activity_view-client.json`, `player_activity_view-server.json` in `<gamedir>/config/`), with the

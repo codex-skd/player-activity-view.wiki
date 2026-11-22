@@ -1,6 +1,6 @@
 # Features
 
-> Applies to Player Activity View 1.0.4 (NeoForge 1.21.1), 1.0.5 (NeoForge 26.1.2), 0.0.0-beta.5 (Fabric 26.1.2), 1.1.3 (NeoForge 26.2), 1.0.5 (Fabric 26.2) and 0.0.0-beta.1 (NeoForge and Fabric 26.3).
+> Applies to Player Activity View 1.0.4 (NeoForge 1.21.1), 1.0.5 (NeoForge 26.1.2), 0.0.0-beta.5 (Fabric 26.1.2), 1.1.3 (NeoForge 26.2), 1.0.5 (Fabric 26.2) 0.0.0-beta.1 (NeoForge and Fabric 26.3) and 0.0.0-beta.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3).
 
 Player Activity View adds no content of its own. Everything it does is visual feedback about
 *other players*, drawn on their model or your screen.
