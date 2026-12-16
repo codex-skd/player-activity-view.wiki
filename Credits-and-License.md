@@ -4,7 +4,7 @@
 
 ## License
 
-Player Activity View is released under **All Rights Reserved**, copyright (c) 2026 Stalking
+Player Activity View is released under the **MIT License**, copyright (c) 2026 Stalking
 Dragons. The full text is in the `LICENSE` file of the source repository.
 
 ## Origin
