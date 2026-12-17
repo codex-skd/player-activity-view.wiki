@@ -1,6 +1,6 @@
 # Compatibility
 
-> Applies to Player Activity View 1.0.5 (NeoForge 1.21.1), 1.0.6 (NeoForge 26.1.2), 0.0.0-beta.6 (Fabric 26.1.2), 1.1.4 (NeoForge 26.2), 1.0.6 (Fabric 26.2), 0.0.0-beta.3 (NeoForge 26.3), 0.0.0-beta.2 (Fabric 26.3), 0.0.0-beta.2 (Forge 1.21.1, 26.1.2, 26.2 and 26.3) and 0.0.0-beta.2 (Fabric 1.21.1).
+> Applies to Player Activity View 1.0.6 (NeoForge 1.21.1), 1.0.7 (NeoForge 26.1.2), 0.0.0-beta.7 (Fabric 26.1.2), 1.1.5 (NeoForge 26.2), 1.0.7 (Fabric 26.2), 0.0.0-beta.4 (NeoForge 26.3), 0.0.0-beta.3 (Fabric 26.3), 0.0.0-beta.3 (Forge 1.21.1, 26.1.2, 26.2 and 26.3) and 0.0.0-beta.3 (Fabric 1.21.1).
 
 ## Loaders
 
@@ -28,10 +28,10 @@ CoroUtil — the dependency on WATUT's original helper mod was removed in the re
 
 ## Version status
 
-NeoForge 1.21.1 (`1.0.5`), NeoForge 26.1.2 (`1.0.6`), NeoForge 26.2 (`1.1.4`) and Fabric 26.2
-(`1.0.6`) are stable releases. Fabric 26.1.2 (`0.0.0-beta.6`), NeoForge 26.3 (`0.0.0-beta.3`),
-Fabric 26.3 (`0.0.0-beta.2`), the four Forge builds (1.21.1, 26.1.2, 26.2 and 26.3, all
-`0.0.0-beta.2`) and Fabric 1.21.1 (`0.0.0-beta.2`) are in beta.
+NeoForge 1.21.1 (`1.0.6`), NeoForge 26.1.2 (`1.0.7`), NeoForge 26.2 (`1.1.5`) and Fabric 26.2
+(`1.0.7`) are stable releases. Fabric 26.1.2 (`0.0.0-beta.7`), NeoForge 26.3 (`0.0.0-beta.4`),
+Fabric 26.3 (`0.0.0-beta.3`), the four Forge builds (1.21.1, 26.1.2, 26.2 and 26.3, all
+`0.0.0-beta.3`) and Fabric 1.21.1 (`0.0.0-beta.3`) are in beta.
 
 The Forge and Fabric builds have no in-game configuration screen; they are configured through
 their config files (see [Configuration](Configuration)).
