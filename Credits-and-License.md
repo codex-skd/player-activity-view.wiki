@@ -9,18 +9,18 @@ Dragons. The full text is in the `LICENSE` file of the source repository.
 
 ## Origin
 
-This mod is an independent, ground-up rewrite of **WATUT (What Are They Up To)** by **Corosus**.
+This mod is a fork of **WATUT (What Are They Up To)** by **Corosus**, completely rewritten and modernised.
 
 WATUT established the idea — showing what other players are doing, live, on their character — and
-this mod reimplements it for current NeoForge versions. The rewrite is complete: it does not depend
-on CoroUtil, the original's helper library, and shares no code with it.
+this mod carries it forward for current NeoForge versions. The code has been rewritten: it does not depend
+on CoroUtil, the original's helper library.
 
 Player Activity View is not affiliated with, nor endorsed by, Corosus.
 
 ## What we owe the original
 
 The concept, and the fact that anyone expected this to exist in Minecraft at all. If you made
-WATUT, this is a fork in spirit and a clean-room implementation in practice.
+WATUT, this is a fork, rewritten and modernised.
 
 ## Third-party software
 

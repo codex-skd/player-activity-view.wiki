@@ -54,4 +54,4 @@ This mod's whole purpose is to show other players what someone is doing, includi
 
 ---
 
-Player Activity View is by Stalking Dragons, released under the MIT License. Originally inspired by WATUT (What Are They Up To) by Corosus; this is an independent ground-up rewrite and is not affiliated with or endorsed by Corosus.
+Player Activity View is by Stalking Dragons, released under the MIT License. A fork of WATUT (What Are They Up To) by Corosus, completely rewritten; not affiliated with or endorsed by Corosus.
