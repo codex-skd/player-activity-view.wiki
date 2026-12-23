@@ -13,16 +13,16 @@ Issues: <https://github.com/codex-skd/player-activity-view/issues>
 | --- | --- | --- | --- |
 | 1.21.1 | NeoForge 21.1.259 | 2.0.1 | Released |
 | 1.21.1 | Forge 52.1.16 | 1.0.1 | Released |
-| 1.21.1 | Fabric 0.19.5 + Fabric API | 0.0.0-beta.3 | Beta |
+| 1.21.1 | Fabric 0.19.5 + Fabric API | 0.0.0-beta.4 | Beta |
 | 26.1.2 | NeoForge 26.1.2.78 | 2.0.1 | Released |
 | 26.1.2 | Forge 64.1.4 | 1.0.1 | Released |
-| 26.1.2 | Fabric 0.19.5 + Fabric API | 0.0.0-beta.7 | Beta |
+| 26.1.2 | Fabric 0.19.5 + Fabric API | 0.0.0-beta.8 | Beta |
 | 26.2 | NeoForge 26.2.0.57 | 2.0.1 | Released |
 | 26.2 | Forge 65.1.4 | 1.0.1 | Released |
-| 26.2 | Fabric 0.19.3 + Fabric API | 1.0.7 | Released |
+| 26.2 | Fabric 0.19.3 + Fabric API | 1.0.8 | Released |
 | 26.3 | NeoForge 26.3.0.115 | 1.0.1 | Released |
 | 26.3 | Forge 66.0.11 | 1.0.1 | Released |
-| 26.3 | Fabric 0.19.5 + Fabric API | 0.0.0-beta.3 | Beta |
+| 26.3 | Fabric 0.19.5 + Fabric API | 0.0.0-beta.4 | Beta |
 
 The 1.21.1 build requires **Java 21**; the 26.x builds require **Java 25**.
 

@@ -1,6 +1,6 @@
 # Configuration
 
-> Applies to Player Activity View 2.0.1 (NeoForge 1.21.1, 26.1.2 and 26.2), 1.0.1 (NeoForge 26.3), 1.0.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3), 1.0.7 (Fabric 26.2), 0.0.0-beta.7 (Fabric 26.1.2) and 0.0.0-beta.3 (Fabric 1.21.1 and 26.3).
+> Applies to Player Activity View 2.0.1 (NeoForge 1.21.1, 26.1.2 and 26.2), 1.0.1 (NeoForge 26.3), 1.0.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3), 1.0.8 (Fabric 26.2), 0.0.0-beta.8 (Fabric 26.1.2) and 0.0.0-beta.4 (Fabric 1.21.1 and 26.3).
 
 The NeoForge and Forge builds are a complete rewrite and share one set of options. The Fabric builds
 still use the earlier code, with different files and option names. **No build has an in-game
@@ -92,7 +92,7 @@ Everything about what you broadcast and what you draw. The options that matter m
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `dontSendDetailedGUIInfo` | `false` | `true` tells other clients not to draw your GUI image. The image is still sent; see [Privacy](Privacy). |
+| `dontSendDetailedGUIInfo` | `false` | `true` stops your GUI image being captured and sent. See [Privacy](Privacy) for earlier builds. |
 | `dontSendItemInfo` | `false` | `true` asks the server not to show your item transfers. |
 | `sendMouseInfo` | `true` | Sends relative mouse position and clicks, for arm animations. |
 | `sendTypingSpeed` | `true` | Sends the calculated typing rate, not just "typing". |

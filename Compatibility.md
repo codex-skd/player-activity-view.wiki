@@ -1,6 +1,6 @@
 # Compatibility
 
-> Applies to Player Activity View 2.0.1 (NeoForge 1.21.1, 26.1.2 and 26.2), 1.0.1 (NeoForge 26.3), 1.0.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3), 1.0.7 (Fabric 26.2), 0.0.0-beta.7 (Fabric 26.1.2) and 0.0.0-beta.3 (Fabric 1.21.1 and 26.3).
+> Applies to Player Activity View 2.0.1 (NeoForge 1.21.1, 26.1.2 and 26.2), 1.0.1 (NeoForge 26.3), 1.0.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3), 1.0.8 (Fabric 26.2), 0.0.0-beta.8 (Fabric 26.1.2) and 0.0.0-beta.4 (Fabric 1.21.1 and 26.3).
 
 ## Loaders
 
@@ -29,8 +29,8 @@ libraries.
 ## Version status
 
 NeoForge 1.21.1, 26.1.2 and 26.2 (`2.0.1`), NeoForge 26.3 (`1.0.1`), the four Forge builds (`1.0.1`)
-and Fabric 26.2 (`1.0.7`) are stable releases. Fabric 26.1.2 (`0.0.0-beta.7`), Fabric 26.3
-(`0.0.0-beta.3`) and Fabric 1.21.1 (`0.0.0-beta.3`) are in beta.
+and Fabric 26.2 (`1.0.8`) are stable releases. Fabric 26.1.2 (`0.0.0-beta.8`), Fabric 26.3
+(`0.0.0-beta.4`) and Fabric 1.21.1 (`0.0.0-beta.4`) are in beta.
 
 The NeoForge and Forge builds are a complete rewrite; the Fabric builds still use the earlier code.
 No build has an in-game configuration screen: all of them are configured through their config files

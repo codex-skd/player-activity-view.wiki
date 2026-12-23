@@ -1,6 +1,6 @@
 # Privacy
 
-> Applies to Player Activity View 2.0.1 (NeoForge 1.21.1, 26.1.2 and 26.2), 1.0.1 (NeoForge 26.3), 1.0.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3), 1.0.7 (Fabric 26.2), 0.0.0-beta.7 (Fabric 26.1.2) and 0.0.0-beta.3 (Fabric 1.21.1 and 26.3).
+> Applies to Player Activity View 2.0.1 (NeoForge 1.21.1, 26.1.2 and 26.2), 1.0.1 (NeoForge 26.3), 1.0.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3), 1.0.8 (Fabric 26.2), 0.0.0-beta.8 (Fabric 26.1.2) and 0.0.0-beta.4 (Fabric 1.21.1 and 26.3).
 
 Player Activity View works by **sharing what each player is doing with other players**, including an
 image of the menu they have open. This page explains what is sent and how to stop it. The options
@@ -56,13 +56,18 @@ The server relays the data to the players whose game is tracking you, which mean
 | What | Default | Client option |
 | --- | --- | --- |
 | Which interface you have open | on | `sendActiveGui = false` |
-| An image of that interface | on | `sendActiveGui = false` |
+| An image of that interface | on | `dontSendDetailedGUIInfo = true` |
 | How fast you are typing | on | `sendTypingSpeed = false` |
 | That you went idle or came back | on | `sendIdleState = false` |
 | Your relative mouse position and clicks in menus | on | `sendMouseInfo = false` |
 
-**`dontSendDetailedGUIInfo` does not stop the image from being sent.** It tells other clients not to
-draw it, but the image still leaves your client. To stop it, use `sendActiveGui = false`.
+With `dontSendDetailedGUIInfo = true` the image is neither captured nor sent, and other players see
+the menu icon instead. `sendActiveGui = false` hides which interface is open as well as its image.
+
+**Update if you use an earlier build.** Up to `1.0.7` (26.2), `0.0.0-beta.7` (26.1.2) and
+`0.0.0-beta.3` (1.21.1 and 26.3), `dontSendDetailedGUIInfo` did not stop the image from being sent,
+and the server passed the last image of each player to anyone who joined. The first fix needs the
+updated client; the second needs the updated server.
 
 `dontSendItemInfo = true` asks the server not to show your item transfers.
 
@@ -83,7 +88,7 @@ open, typing and idle state go to every player on the server.
 **You do not want to share your screen**
 
 - NeoForge and Forge: `mirrorShare = false`.
-- Fabric: `sendActiveGui = false`.
+- Fabric: `dontSendDetailedGUIInfo = true`.
 
 **A server where players did not opt in**
 
