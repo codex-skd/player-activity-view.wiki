@@ -7,29 +7,14 @@
 Player Activity View is released under the **MIT License**, copyright (c) 2026 Stalking
 Dragons. The full text is in the `LICENSE` file of the source repository.
 
-## Origin
-
-This mod is a fork of **WATUT (What Are They Up To)** by **Corosus**, completely rewritten and modernised.
-
-WATUT established the idea — showing what other players are doing, live, on their character — and
-this mod carries it forward for current NeoForge versions. The code has been rewritten: it does not depend
-on CoroUtil, the original's helper library.
-
-Player Activity View is not affiliated with, nor endorsed by, Corosus.
-
-## What we owe the original
-
-The concept, and the fact that anyone expected this to exist in Minecraft at all. If you made
-WATUT, this is a fork, rewritten and modernised.
-
 ## Third-party software
 
-The mod has **no runtime dependencies**. In particular it does not require CoroUtil, which the
-original needed.
+The NeoForge and Forge builds have no dependencies on other mods. The Fabric builds require Fabric
+API.
 
-It uses the standard NeoForge and Minecraft modding APIs, which carry their own licences.
+The mod uses the standard NeoForge, Forge, Fabric and Minecraft modding APIs, which carry their own
+licences.
 
 ## Credits
 
-- **Stalking Dragons** — Player Activity View: the rewrite, and all ongoing work.
-- **Corosus** — WATUT (What Are They Up To), the original this is based on.
+- **Stalking Dragons** — Player Activity View.

@@ -1,101 +1,95 @@
 # Privacy
 
-> Applies to Player Activity View 1.0.6 (NeoForge 1.21.1), 1.0.7 (NeoForge 26.1.2), 0.0.0-beta.7 (Fabric 26.1.2), 1.1.5 (NeoForge 26.2), 1.0.7 (Fabric 26.2), 0.0.0-beta.4 (NeoForge 26.3), 0.0.0-beta.3 (Fabric 26.3), 0.0.0-beta.3 (Forge 1.21.1, 26.1.2, 26.2 and 26.3) and 0.0.0-beta.3 (Fabric 1.21.1).
+> Applies to Player Activity View 2.0.1 (NeoForge 1.21.1, 26.1.2 and 26.2), 1.0.1 (NeoForge 26.3), 1.0.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3), 1.0.7 (Fabric 26.2), 0.0.0-beta.7 (Fabric 26.1.2) and 0.0.0-beta.3 (Fabric 1.21.1 and 26.3).
 
-This page is the reason this mod has a wiki page of its own.
+Player Activity View works by **sharing what each player is doing with other players**, including an
+image of the menu they have open. This page explains what is sent and how to stop it. The options
+differ between the NeoForge/Forge builds and the Fabric builds.
 
-Player Activity View works by **broadcasting information about what each player is doing to other
-players**. That is the feature. It is also worth understanding precisely, because "my mouse is
-moving and my inventory is on screen" is information you may not intend to share with a server you
-do not run.
+## NeoForge and Forge
 
-## What leaves your client
+### What leaves your client
 
-When the mod is installed on **both** sides, your client sends:
-
-| | Default | Config option |
+| What | Default | Client option that stops it |
 | --- | --- | --- |
-| That you are typing | on | `sendTypingSpeed` |
-| How fast you are typing | on | `sendTypingSpeed` |
-| Which interface you have open | on | `sendActiveGui` |
-| An image of that interface | on | server-side, see below |
-| That you went idle, and when you came back | on | `sendIdleState` |
-| Your **relative mouse position and clicks** | on | `sendMouseInfo` |
-| Items moving between you and containers | on | `dontSendItemInfo` |
+| That you are typing | on | `typing = false` |
+| That you are idle | on | `idle = false` |
+| Which interface you have open | on | `guiPanel = false` |
+| An image of your open menu | on | `mirrorShare = false` |
+| The item you move between you and a container | on | `inventoryAnimations = false` |
 
-**Your relative mouse position is sent by default.** Not the contents of your inventory — the
-*position* of your cursor and the fact that you clicked. That is enough to reconstruct intent.
-It exists so arm animations can point where you are pointing. If that is not something you want
-shared, this is the option to turn off.
+The options are in `config/player_activity_view-client.toml`. Except for `mirrorShare`, they also
+turn off your own view of that feature for other players.
 
-## The two settings that stop the sending
+### About the screen mirror
 
-These are the important ones, and both live in the **client** config:
+- **It is on by default.**
+- **It includes the chat.** While your chat is open, the image covers the visible chat history and
+  the text you are writing, before you send it.
+- It also covers inventories, containers and the pause menu. Item names and tooltips are readable if
+  they fall inside the cropped area.
+- `guiPanel = false` does **not** stop the image. Use `mirrorShare = false`.
 
-| Option | Default | Effect |
+### What the server can do
+
+The server config applies to everyone, whatever each client has set:
+
+| Server option | Default | Effect of `false` |
 | --- | --- | --- |
-| `dontSendDetailedGUIInfo` | `false` | Set to `true` and detailed GUI information stops being sent. |
-| `dontSendItemInfo` | `false` | Set to `true` and item-transfer information stops being sent. |
+| `mirror` | `true` | No screen images are captured or relayed. |
+| `guiPanel` | `true` | Open interfaces are not shared. |
+| `typing` | `true` | Typing is not shared. |
+| `idle` | `true` | Idle state is not shared. |
+| `inventoryAnimations` | `true` | Item transfers are not shared. |
 
-Their defaults are **`false`**, which means the data **is** sent. They are opt-outs, not opt-ins.
+`maxMirrorFps` and `maxMirrorResolution` limit how often and how sharp the images are.
 
-Note that these control *sending*, not *display*. Turning one off means nobody receives that
-information — not even a server admin. There is no "show it to me but not to them" mode.
+### Who receives it
 
-## What the server can do
+The server relays the data to the players whose game is tracking you, which means players near you.
+`maxRenderDistance` only limits what a viewer draws; it does not limit who receives the data.
 
-The server config is **synced to every client**, so a server owner can restrict what is broadcast
-regardless of local client settings. That is the mechanism for running a server where players did
-not choose to participate.
+## Fabric
+
+### What leaves your client
+
+| What | Default | Client option |
+| --- | --- | --- |
+| Which interface you have open | on | `sendActiveGui = false` |
+| An image of that interface | on | `sendActiveGui = false` |
+| How fast you are typing | on | `sendTypingSpeed = false` |
+| That you went idle or came back | on | `sendIdleState = false` |
+| Your relative mouse position and clicks in menus | on | `sendMouseInfo = false` |
+
+**`dontSendDetailedGUIInfo` does not stop the image from being sent.** It tells other clients not to
+draw it, but the image still leaves your client. To stop it, use `sendActiveGui = false`.
+
+`dontSendItemInfo = true` asks the server not to show your item transfers.
+
+### What the server can do
 
 | Server option | Default | Effect |
 | --- | --- | --- |
-| `distanceRequiredToShowGUIInfo` | `10` | How close another player must be to see GUI information at all. |
-| `showItemsBeingTransferredBetweenPlayerAndContainer` | `true` | Whether transfer animations happen at all. |
-| `dynamicGuiTickSendRateOfGUIUpdates` | `10` | Ticks between GUI image updates. |
+| `distanceRequiredToShowGUIInfo` | `10` | Range in blocks for images, mouse movement and item transfers. A lower value is more private. |
+| `showItemsBeingTransferredBetweenPlayerAndContainer` | `true` | Whether transfer animations happen. |
 | `dynamicGuiDontSendConstantGUIUpdates` | `true` | Only the initial image is sent. |
-| `dynamicGuiShowClientsEntireScreen` | `false` | Whole screen instead of a circular crop. |
-| `dynamicGuiDisableBackgroundRendering` | `true` | Skips rendering the GUI background. |
-| `dynamicGuiUseOldSimpleGUIVisual` | `false` | Reverts to the pre-crop, simpler panel. |
-| `showIdleStatesInPlayerList` | `true` | Idle marker in the tab list. |
-| `showIdleStatesInPlayerAboveHead` | `true` | Idle marker above the head. |
-| `showPlayerAnimations` | `true` | Master switch for all animations. |
-| `playScreenOpenSounds` / `playMouseClickSounds` | `true` | The audio cues. |
+| `dynamicGuiUseOldSimpleGUIVisual` | `false` | `true` shows a simple icon panel and stops the captures. |
 
-The strongest single lever is **`distanceRequiredToShowGUIInfo`**. At its default of 10, GUI
-information is inherently short-range — it is not broadcast to the whole server. Raising it makes
-it more private, not less. Setting it to `1` means only a player standing on top of you can see it.
+Images, mouse movement and item transfers go to players within that distance. Which interface is
+open, typing and idle state go to every player on the server.
 
 ## Recommended setups
 
-**You do not want others seeing what you are doing**
+**You do not want to share your screen**
 
-Install **client-side only**, or set `dontSendDetailedGUIInfo` and `dontSendItemInfo` to `true`.
-Client-only is the simplest guarantee, because a mod you do not have cannot report anything.
+- NeoForge and Forge: `mirrorShare = false`.
+- Fabric: `sendActiveGui = false`.
 
 **A server where players did not opt in**
 
-Install server-side with the server config restricting it. Keep `dynamicGuiDontSendConstantGUIUpdates`
-on, keep the distance low, and consider turning off `showItemsBeingTransferredBetweenPlayerAndContainer`.
-
-**A co-op server where AFK detection is the point**
-
-Install on both sides. That is what the mod is for, and the players there chose to be in it with
-each other.
-
-## What is *not* sent
-
-To be precise about the boundary:
-
-- **Inventory contents are not sent** as text. The GUI mirror is an image of what is already on
-  your screen, which does show item names and tooltips — but no structured inventory data is
-  transmitted.
-- **Keystrokes are not recorded.** Typing is detected as "is typing" and at what rate. The
-  characters themselves are not sent, and what you typed in chat is handled by vanilla.
-- **Your position is not sent by this mod.** It already is, by the game.
+- NeoForge and Forge: set `mirror = false` in the server config.
+- Fabric: set `dynamicGuiUseOldSimpleGUIVisual = true` in the server config.
 
 ## Where the data goes
 
-To other players on the same server, within the configured distance, over normal modded
-networking. It does not leave the server and there is no external service involved. The one
-practical consequence is bandwidth, covered in [Compatibility](Compatibility).
+To the server and, through it, to other players on that server. The mod uses no external service.

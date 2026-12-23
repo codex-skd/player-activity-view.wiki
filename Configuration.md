@@ -92,11 +92,11 @@ Everything about what you broadcast and what you draw. The options that matter m
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `dontSendDetailedGUIInfo` | `false` | `true` stops detailed GUI information being sent. |
-| `dontSendItemInfo` | `false` | `true` stops item-transfer information being sent. |
+| `dontSendDetailedGUIInfo` | `false` | `true` tells other clients not to draw your GUI image. The image is still sent; see [Privacy](Privacy). |
+| `dontSendItemInfo` | `false` | `true` asks the server not to show your item transfers. |
 | `sendMouseInfo` | `true` | Sends relative mouse position and clicks, for arm animations. |
 | `sendTypingSpeed` | `true` | Sends the calculated typing rate, not just "typing". |
-| `sendActiveGui` | `true` | Sends which interface is open. |
+| `sendActiveGui` | `true` | Sends which interface is open, and its image. |
 | `sendIdleState` | `true` | Sends idle and return-to-active transitions. |
 
 See [Privacy](Privacy) for what each of these actually transmits.
@@ -140,11 +140,8 @@ and keep seeing a chest icon on people who are clearly not at a chest, this is t
 
 | Option | Default | Range |
 | --- | --- | --- |
-| `particleSizeScale` | `1.0` | 0.5–3.0 |
+| `particleSizeScale` | `1.0` | 0.5–3.0 on 1.21.1, 0.1–10.0 on 26.x |
 | `tickReceiveAndRenderRateOfGUIUpdates` | `10` | 1–100 |
-
-`particleSizeScale` is capped at 3.0 deliberately, so the panel cannot be scaled up to fill the
-screen.
 
 ### `player_activity_view-server.json`
 

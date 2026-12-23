@@ -87,7 +87,7 @@ scale squared. Halving it quarters the pixel work.
 
 | Install | Result |
 | --- | --- |
-| **Client only** | You see others. Your own activity is not broadcast. |
+| **Client only** | Without the mod on the server, activity is not relayed between players. |
 | **Server only** | Effectively nothing — a client without the mod cannot render it. |
 | **Both** | Everyone sees everyone. |
 

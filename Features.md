@@ -1,104 +1,78 @@
 # Features
 
-> Applies to Player Activity View 1.0.6 (NeoForge 1.21.1), 1.0.7 (NeoForge 26.1.2), 0.0.0-beta.7 (Fabric 26.1.2), 1.1.5 (NeoForge 26.2), 1.0.7 (Fabric 26.2), 0.0.0-beta.4 (NeoForge 26.3), 0.0.0-beta.3 (Fabric 26.3), 0.0.0-beta.3 (Forge 1.21.1, 26.1.2, 26.2 and 26.3) and 0.0.0-beta.3 (Fabric 1.21.1).
+> Applies to Player Activity View 2.0.1 (NeoForge 1.21.1, 26.1.2 and 26.2), 1.0.1 (NeoForge 26.3), 1.0.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3), 1.0.7 (Fabric 26.2), 0.0.0-beta.7 (Fabric 26.1.2) and 0.0.0-beta.3 (Fabric 1.21.1 and 26.3).
 
 Player Activity View adds no content of its own. Everything it does is visual feedback about
 *other players*, drawn on their model or your screen.
 
+The NeoForge and Forge builds are a complete rewrite; the Fabric builds still use the earlier code.
+Where they behave differently, this page says so.
+
 ## Typing indicators
 
-When a player types — in chat, in a book, or on a sign — animated particles appear above their
-head, and an on-screen "is typing" message names them.
+When a player types in chat, in a book or on a sign, animated particles appear above their head and
+an on-screen "is typing" message names them.
 
-Two details worth knowing:
-
-- **Typing speed is measured and sent**, not just the fact of typing. The indicator can convey how
-  fast someone is typing.
-- **When several players are typing at once**, the message switches to a configurable
-  "several people are typing" string after a configurable character limit. Default limit: 50
-  characters, so it only triggers on genuinely long names.
-
-Both the text strings and the position of the indicator are configurable client-side.
+On Fabric the typing speed is sent too, and the message text, its position and the "several people
+are typing" fallback are configurable.
 
 ## GUI visualizer
 
-The centrepiece. When a player opens an interface, nearby players see **which** interface it is.
-
-The mod recognises **20 distinct states**:
-
-| | | |
-| --- | --- | --- |
-| `NONE` | `CHEST` | `HORSE` |
-| `CHAT_SCREEN` | `ENCHANTING_TABLE` | `LOOM` |
-| `INVENTORY` | `ANVIL` | `VILLAGER` |
-| `CRAFTING` | `BEACON` | `COMMAND_BLOCK` |
-| `ESCAPE` | `BREWING_STAND` | `MISC` |
-| `EDIT_SIGN` | `DISPENSER` | |
-| `EDIT_BOOK` | `FURNACE` | |
-| | `GRINDSTONE` | |
-| | `HOPPER` | |
-
-Chat typing is tracked separately from chat being open, so a player with the chat window focused
-but not typing is distinguishable from one actively typing.
+When a player opens an interface, nearby players see **which** interface it is: inventory, chest,
+crafting table, furnace, enchanting table, anvil, beacon, brewing stand, dispenser, horse,
+grindstone, hopper, loom, villager trading or command block. Anything else is shown as a generic
+interface on NeoForge and Forge, and as a chest on Fabric.
 
 ## Live screen mirror
 
-Beyond naming the interface, the mod can render **an actual image of it**.
+Beyond naming the interface, the mod can show **an actual image of it**: the open menu is captured,
+cropped and shown as a small tilted panel held in front of the player. Read [Privacy](Privacy)
+before using it on a public server.
 
-The open menu is captured, cropped to a circle, and shown as a small tilted panel held in front of
-the player. Anyone within range sees roughly what the player sees.
+**NeoForge and Forge**
 
-This is the most distinctive feature and the most demanding one — see
-[Privacy](Privacy) before enabling it broadly.
+- On by default. `mirrorShare` controls whether you send yours, and `mirrorDisplay` whether you see
+  other people's.
+- The crop follows the screen: the panel and slots of inventories and containers, the chat area with
+  its visible history, or the buttons of the pause menu.
+- It refreshes while the menu is open, at up to 2 frames per second and 256 pixels by default.
+- Panels are drawn up to 48 blocks away by default (`maxRenderDistance`), and only for players in
+  your line of sight.
 
-Behaviour worth knowing:
+**Fabric**
 
-- **Circle crop by default.** The panel shows a circular cut-out of the screen, not the whole
-  rectangle, which keeps it readable at small size. The server can switch to showing the entire
-  screen instead.
-- **The background is not rendered** by default. This costs nothing visually in-world and saves
-  a lot of bandwidth.
-- **Blur is applied by default** at level 1 of 3, to stop aliasing artefacts on the crop edge.
-- **Only the initial image is sent by default.** After a player opens a menu, one snapshot goes
-  out and it is not updated as they move items around. This is the single biggest reason the
-  mirror does not visibly update — and it is deliberate, for bandwidth.
-- **Range is limited.** Default **10 blocks**.
-
-The send rate, the size, the blur and the crop are all server-configurable.
+- Only the initial image is sent by default; it does not follow later changes in the menu.
+- Default range: **10 blocks**, set by the server.
+- The send rate, crop and blur are configured on the server.
 
 ## Idle detection
 
-A player who has not moved for the configured number of ticks is marked idle. Default **6000 ticks
-— 5 minutes**.
+A player without input for the configured time is marked idle, with an icon **above their head** and
+in the **tab player list**.
 
-Idle state is shown **two ways**, each toggleable separately:
+| Build | Default timeout | Option |
+| --- | --- | --- |
+| NeoForge and Forge | 60 seconds | `idleTimeoutSeconds` (client) |
+| Fabric | 6000 ticks (5 minutes) | `ticksToMarkPlayerIdle` (common) |
 
-- an icon **above their head**, visible in-world;
-- an indicator in the **tab player list**.
-
-It can also **announce idle changes in chat**, which is off by default. Turning that on makes
-every idle transition a chat message, which on a busy server is a lot of noise — hence the
-default.
+The Fabric builds can also announce idle changes in chat, which is off by default.
 
 ## Inventory transfer animations
 
-When items move between a player and a container, animated item particles fly between them. It
-makes chest and furnace loading visible at a glance instead of instantaneous.
+When items move between a player and a container, animated item particles fly between them.
 
 ## Arm animations
 
-Players using an interface get arm movement — pointing, clicking, typing — so a third-person view
-of someone at a crafting table shows them working rather than standing frozen. This is what makes
-the mod feel alive rather than mechanical.
+Players using an interface get arm movement, so a third-person view of someone at a crafting table
+shows them working rather than standing frozen. Poses can be tuned per item: see
+[Configuration](Configuration).
 
-## Sounds
+## Sounds (Fabric only)
 
-Two subtle audio cues, both on by default: a soft sound when a player opens an interface, and a
-quieter one when they click inside one. Both are configurable, because in-world sounds triggered by
-*other* people get old fast.
+Two audio cues, both on by default: one when a player opens an interface, and a quieter one when they
+click inside it.
 
 ## Privacy controls
 
-Every feature above can be switched off, on the client, by the server, or both. The details and
-the defaults are on [Privacy](Privacy), which is worth reading before installing this on a server
-with players who did not ask for it.
+Every feature above can be switched off by the server. What each client setting stops is explained
+on [Privacy](Privacy).
