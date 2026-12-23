@@ -1,6 +1,6 @@
 # Compatibility
 
-> Applies to Player Activity View 1.0.6 (NeoForge 1.21.1), 1.0.7 (NeoForge 26.1.2), 0.0.0-beta.7 (Fabric 26.1.2), 1.1.5 (NeoForge 26.2), 1.0.7 (Fabric 26.2), 0.0.0-beta.4 (NeoForge 26.3), 0.0.0-beta.3 (Fabric 26.3), 0.0.0-beta.3 (Forge 1.21.1, 26.1.2, 26.2 and 26.3) and 0.0.0-beta.3 (Fabric 1.21.1).
+> Applies to Player Activity View 2.0.1 (NeoForge 1.21.1, 26.1.2 and 26.2), 1.0.1 (NeoForge 26.3), 1.0.1 (Forge 1.21.1, 26.1.2, 26.2 and 26.3), 1.0.7 (Fabric 26.2), 0.0.0-beta.7 (Fabric 26.1.2) and 0.0.0-beta.3 (Fabric 1.21.1 and 26.3).
 
 ## Loaders
 
@@ -11,34 +11,36 @@
 | NeoForge | 26.2 | Yes — 26.2.0.57+ |
 | Fabric | 26.1.2 | Yes — 0.19.5+ (beta) |
 | Fabric | 26.2 | Yes — 0.19.3+ |
-| NeoForge | 26.3 | Yes — 26.3.0.26-beta+ (beta) |
+| NeoForge | 26.3 | Yes — 26.3.0.115+ |
 | Fabric | 26.3 | Yes — 0.19.5+ (beta) |
 | Fabric | 1.21.1 | Yes — 0.19.5+ (beta) |
-| Forge | 1.21.1 | Yes — 52.1.16+ (beta) |
-| Forge | 26.1.2 | Yes — 64.1.4+ (beta) |
-| Forge | 26.2 | Yes — 65.1.4+ (beta) |
-| Forge | 26.3 | Yes — 66.0.11+ (beta) |
+| Forge | 1.21.1 | Yes — 52.1.16+ |
+| Forge | 26.1.2 | Yes — 64.1.4+ |
+| Forge | 26.2 | Yes — 65.1.4+ |
+| Forge | 26.3 | Yes — 66.0.11+ |
 
 The 1.21.1 build requires Java 21; the 26.x builds require Java 25.
 
 ## Dependencies
 
-**None** on NeoForge and Forge. The Fabric builds require **Fabric API**. No other mods, no libraries, no
-CoroUtil — the dependency on WATUT's original helper mod was removed in the rewrite.
+**None** on NeoForge and Forge. The Fabric builds require **Fabric API**. No other mods and no
+libraries.
 
 ## Version status
 
-NeoForge 1.21.1 (`1.0.6`), NeoForge 26.1.2 (`1.0.7`), NeoForge 26.2 (`1.1.5`) and Fabric 26.2
-(`1.0.7`) are stable releases. Fabric 26.1.2 (`0.0.0-beta.7`), NeoForge 26.3 (`0.0.0-beta.4`),
-Fabric 26.3 (`0.0.0-beta.3`), the four Forge builds (1.21.1, 26.1.2, 26.2 and 26.3, all
-`0.0.0-beta.3`) and Fabric 1.21.1 (`0.0.0-beta.3`) are in beta.
+NeoForge 1.21.1, 26.1.2 and 26.2 (`2.0.1`), NeoForge 26.3 (`1.0.1`), the four Forge builds (`1.0.1`)
+and Fabric 26.2 (`1.0.7`) are stable releases. Fabric 26.1.2 (`0.0.0-beta.7`), Fabric 26.3
+(`0.0.0-beta.3`) and Fabric 1.21.1 (`0.0.0-beta.3`) are in beta.
 
-The Forge and Fabric builds have no in-game configuration screen; they are configured through
-their config files (see [Configuration](Configuration)).
+The NeoForge and Forge builds are a complete rewrite; the Fabric builds still use the earlier code.
+No build has an in-game configuration screen: all of them are configured through their config files
+(see [Configuration](Configuration)).
 
 ## Shaders
 
-**The mod ships its own GLSL shaders** — a particle shader and a three-pass separable blur used for
+The NeoForge and Forge builds ship no shaders of their own.
+
+**The Fabric builds ship their own GLSL shaders** — a particle shader and a three-pass separable blur used for
 the mirror panel's soft edge. That is what gives the crop its anti-aliased look instead of a hard
 jagged circle.
 
@@ -52,14 +54,9 @@ Consequences:
 
 ## Resource packs and languages
 
-The mod ships 34 translation keys, covering the config screen labels and item group, in 12
-languages: English, Spanish (Spain and Mexico), Portuguese (Brazil), French, German, Italian,
-Russian, Polish, Japanese, Korean, Simplified Chinese and Traditional Chinese. Any resource pack can
-override them or add another locale in the usual way.
-
-On NeoForge the labels are shown in the in-game configuration screen. The Forge and Fabric builds
-include the same files but have no configuration screen, so the translations are not visible there
-yet.
+The mod is translated into 12 languages: English, Spanish (Spain and Mexico), Portuguese (Brazil),
+French, German, Italian, Russian, Polish, Japanese, Korean, Simplified Chinese and Traditional
+Chinese. Any resource pack can override the texts or add another locale in the usual way.
 
 ## Performance
 
@@ -70,15 +67,23 @@ The expensive part is the mirror panel, not the rest:
 - **The GUI mirror is the cost.** Capturing and uploading a screen image is real work, which is why
   it is rate-limited and range-limited by default.
 
-If you are running this on a server and see frame or network issues, the first thing to raise is
+On NeoForge and Forge, lower `mirrorFps` and `mirrorResolution` on the client, or cap them for everyone
+with `maxMirrorFps` and `maxMirrorResolution` on the server. Setting `mirror` to `false` in the server
+config turns the mirror off completely.
+
+On Fabric, if you see frame or network issues on a server, the first thing to raise is
 `dynamicGuiTickSendRateOfGUIUpdates`, or to enable `dynamicGuiDontSendConstantGUIUpdates` if it is
 off. Turning `dynamicGuiDisableBackgroundRendering` off makes the panel look better and costs
 noticeably more.
 
-`particleSizeScale` also matters: the render cost scales with the panel's area, so it is linear in
+`particleSizeScale` (Fabric) also matters: the render cost scales with the panel's area, so it is linear in
 scale squared. Halving it quarters the pixel work.
 
 ## Multiplayer
+
+**NeoForge and Forge:** install the same build on the client and on the server.
+
+**Fabric:**
 
 | Install | Result |
 | --- | --- |
@@ -89,19 +94,14 @@ scale squared. Halving it quarters the pixel work.
 A server-side install is how you *restrict* what clients broadcast, since the server config is
 synced to everyone. See [Privacy](Privacy).
 
-Nothing about this is version-locked: a 1.21.1 client and a 26.2 client on the same server each
-render what they can and ignore what they cannot.
+The network protocol changed with the rewrite, so NeoForge `2.x` and earlier builds (`1.0.6`, `1.0.7`,
+`1.1.5`) cannot be mixed between client and server.
 
 ## Known issues
 
-**The mirror panel can look smeared or blurred at the top.** Fixed in `0.0.0-beta.4`; it was a
-framebuffer feedback loop where the blur pass read a texture that was still bound as the active
-render target, which is undefined behaviour in OpenGL and resolves differently per driver. If you
-are on an earlier beta, upgrade.
-
-**Unrecognised modded interfaces show as a chest.** By design — the mod has 20 known states and a
-`MISC` fallback, and `showPlayerActiveGuiIfNotExactMatch` decides whether the chest is shown. If a
-GUI mod you use is not covered, that is why.
+**Unrecognised modded interfaces.** On NeoForge and Forge they are treated as a generic interface. On
+Fabric they fall back to a chest, and `showPlayerActiveGuiIfNotExactMatch` decides whether that chest
+is shown.
 
 ## Content added
 
